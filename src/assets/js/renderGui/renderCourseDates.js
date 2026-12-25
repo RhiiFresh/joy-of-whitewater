@@ -195,7 +195,7 @@ const RenderCourseDates = (function (Dates, Globals) {
 
 
 
-	function createADetailOfACourseListItem(title, text) {
+	function createADetailOfACourseListItem(title, text, imageObject) {
 		const gridX12DetailElement = document.createElement('div');
 		gridX12DetailElement.classList.add('gridx12');
 
@@ -213,6 +213,21 @@ const RenderCourseDates = (function (Dates, Globals) {
 
 		const gridX12Col2 = document.createElement('div');
 		gridX12Col2.classList.add('gridx12__width6--col2of2');
+		
+		if (imageObject !== undefined && imageObject !== '' && imageObject !== null) {
+			const imgContainer = document.createElement('div');
+			imgContainer.classList.add('course-list-detail-image-wrapper');
+
+			const imgOfDetailElement = document.createElement('img');
+			imgOfDetailElement.classList.add('course-list-detail__image');
+			imgOfDetailElement.setAttribute('loading', 'lazy');
+			imgOfDetailElement.setAttribute('src', imageObject.pfad);
+			imgOfDetailElement.setAttribute('alt', imageObject.altTag);
+			imgOfDetailElement.setAttribute('title', imageObject.titleTag);
+
+			imgContainer.appendChild(imgOfDetailElement);
+			gridX12Col2.appendChild(imgContainer);
+		}
 
 		gridX12DetailElement.appendChild(gridX12Col1);
 		gridX12DetailElement.appendChild(gridX12Col2);
@@ -395,7 +410,10 @@ const RenderCourseDates = (function (Dates, Globals) {
 		if (courseDate.beschreibung !== null &&
 			courseDate.beschreibung !== undefined &&
 			courseDate.beschreibung !== '') {
-			courseListItemDetailContentWrapper.appendChild(createADetailOfACourseListItem('', courseDate.beschreibung));
+			courseListItemDetailContentWrapper.appendChild(createADetailOfACourseListItem('', 
+																						  courseDate.beschreibung, 
+																						  courseDate.bildId !== null && courseDate.bildId !== undefined && courseDate.bildId !== '' ? courseDate.imageObject : null
+																						 ));
 		}
 
 		if (courseDate.anmeldeSchluss !== null &&
@@ -889,11 +907,53 @@ const RenderCourseDates = (function (Dates, Globals) {
 	}
 
 
+	/**
+	 * Erstellt die Liste mit allen Neuigkeiten auf der Seite mit den Neuigkeiten.
+	 * Resp. überall dort wo cssClass gefunden wird.
+	 * 
+	 * @param {*} courseDates         -> alle Kurse
+	 * @param {*} cssClass            -> beim vorkommen dieser css Klasse wird die Tabelle eingefügt
+	 * @param {*} deleteCurrentData   -> sollen die bestehenden Daten gelöscht werden, default ja 
+	 */
+	function renderNewsList(courseDates, cssClass, deleteCurrentData=true){
+
+		let courseDatesNews = courseDates.filter((courseDate) => {
+			return courseDate.isNews === 1;
+		});
+		courseDatesNews = showCoursesNotOlderThen(courseDatesNews, 14);
+		courseDatesNews = sortDatumAscending(courseDatesNews);
+		
+		const courseListWrappers = document.querySelectorAll(cssClass);
+		if (courseListWrappers !== null) {
+			courseListWrappers.forEach((courseListWrapper) => {
+				const courseList = document.createElement('div');
+				courseList.classList.add('course-list');
+
+				// delete all current course dates
+				if (deleteCurrentData) {
+					while (courseListWrapper.firstChild) {
+						courseListWrapper.removeChild(courseListWrapper.firstChild);
+					}
+				}
+				
+				// add the course dates
+				courseDatesNews.forEach((courseDate) => {
+					const courseListItem = createCourseListItem(courseDate);
+					courseList.appendChild(courseListItem);
+				});
+
+				courseListWrapper.appendChild(courseList);
+			});
+		}
+	}
+
+
 	// public api
 	return {
 		createCourseListFor: renderCourseListFor,
 		createPaddleJourniesOverview: renderListForPaddleJournies,
 		createPaddleJournies: renderListsForAllPaddleJournies,
-		createEmptyCourseList: renderEmptyCourseList
+		createEmptyCourseList: renderEmptyCourseList,
+		createNewsList: renderNewsList
 	};
 })(Dates, Globals);
