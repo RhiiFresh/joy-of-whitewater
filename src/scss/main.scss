@@ -37,14 +37,21 @@ body{
 	.wrapper{
 		max-width: $maxWidth;
 		width: 100%;
-		margin: 0 auto;
+		//Seiten ohne Header brauchen einen oberen Abstand.
+		margin: 128px auto 0 auto;
 		background-color: $color-main-background;
+	}
+
+	//Seiten mit Header brauchen keinen oberen Abstand.
+	header ~ .wrapper{
+		margin: 0 auto;
 	}
 }
 
 
 header {
 	position: relative;
+	margin-top: 100px;
 
 	.mobile-header-logo{
 		left: 4%;
@@ -137,7 +144,7 @@ main{
 
 	header{
 		position: relative;
-		margin-top: 0px;
+		margin-top: 128px;
 		margin-bottom: 40px;
 
 		.mobile-header-logo{
@@ -172,14 +179,16 @@ main{
 				padding: 15px 0px 0px 0px;
 				background: inherit;
 				background-attachment: fixed;
-				//overflow: hidden;
-				z-index: 4;
+				z-index: 3;
 				text-align: center;
+			}
+
+			.containerForTitle.animate-when-ypos-reached.animate{
+				display: none;
 			}
 
 			.containerForTitle span.siteTitle{
 				position: relative;
-				z-index: 5;
 				width: 100%;
 				font-family: $textContainerTitleFont;
 				font-size: $XLTitleSize;

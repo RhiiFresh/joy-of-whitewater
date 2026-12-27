@@ -332,7 +332,7 @@ const Navigation = (function (RenderImageSlider, Images, Globals, Responsive, Co
 
 
 	function toggleClassWhenYPosReached(elements, yPos){
-		console.log('toggleClassWhenYPosReached');
+		// console.log('toggleClassWhenYPosReached');
 		
 		function yPositionBiggerThen(yParameter) {
 			if (window.scrollY > yParameter) {
@@ -378,7 +378,7 @@ const Navigation = (function (RenderImageSlider, Images, Globals, Responsive, Co
 		//Listener auf Elemente, die animert werden, wenn ein bestimmte y-Position erreicht wurde
 		eleAnimateWhenYPosReached = document.querySelectorAll('.animate-when-ypos-reached');
 		if (eleAnimateWhenYPosReached.length !== 0) {
-			console.log('nicht leer');
+			// console.log('nicht leer');
 			toggleClassWhenYPosReached(eleAnimateWhenYPosReached, 120);
 		}
 

@@ -3,46 +3,48 @@
 	flex-flow: row nowrap;
 	justify-content: flex-end;
 	column-gap: $basicWidth;
-	padding: 1.5*$basicHeight $basicWidth 0px 0px;
+	padding: 1.5*$basicHeight $basicWidth 1.5*$basicHeight 0px;
 	background-color: $color-main-background;
+	z-index: 4;
+	position: fixed;
+	top: 0px;
+	left: 50%;
+	right: auto;
+	width: min(100vw, 1200px);
+	transform: translateX(-50%);
 }
 
+
 .nav-flex-wrapper{
-		display: flex;
-		justify-content: space-between;
-		position: fixed;
-		z-index: 4;
-		left: 0;
-		right: 0;
-		height: 6*$basicHeight;
-		background-color: $color-main-background;
-		top: 6*$basicHeight;
-		transition: top 1s ease-in-out;
+	display: flex;
+	justify-content: space-between;
+	position: fixed;
+	z-index: 4;
+	left: 0;
+	right: 0;
+	height: 6*$basicHeight;
+	background-color: $color-main-background;
+	top: 6*$basicHeight;
+	transition: top 0.5s ease-in-out;
 }
 
 .mobile-header-logo{
+	position: fixed;
+    top: 25px;
 	height: 150px;
-	transition: height 1s ease-in-out;
+	transition: height 0.5s ease-in-out, top 0.5s ease-in-out;
 	padding: $basicHeight 2*$basicWidth;
 }
 
-.gridx3.animate-when-ypos-reached.animate{
-	.nav-flex-wrapper {
-		top: 0px
-	}
-
+.nav-flex-wrapper.animate-when-ypos-reached.animate{
+	top: 0px;
+	
 	.mobile-header-logo{
 		height: 90px;
+		top: 0px
 	}	
 }
 
-.hamburger-wrapper {
-	// padding-top: 7px;
-	// background-color: $color-nav-mobile-background;
-	// position: fixed;
-	// top: 6*$basicHeight; //0;
-	// z-index: 5;
-}
 
 #hamburger {
 	display: block;
@@ -75,7 +77,7 @@
 nav{
 	background-color: $color-nav-mobile-background;
 	position: fixed;
-	top: 55px;
+	top: 93px;
 	width: 100%;
 	z-index: 5;
 
@@ -184,6 +186,12 @@ nav{
 	}
 }
 
+.nav-flex-wrapper.animate-when-ypos-reached.animate{
+	nav{
+			top: 48px;
+	}
+}
+
 
 /* ************************************************************* */
 /* *********** ab hier für mobile quer ******************* */
@@ -268,29 +276,37 @@ nav{
 /* *********** ab hier für desktop ******************* */
 @media screen and (min-width: $breakpoint-large) { //wenn Bildschirm grösser 992 px gross ist, dann...
 
-	.nav-wrapper{
-		position: sticky;
-		top: 0;
-		z-index: 5;
-	}
 
 	.language-button-wrapper{
-		padding: 2.5*$basicHeight $basicWidth 2.5*$basicHeight 0px;
+		padding: $basicHeight $basicWidth 2*$basicHeight 0px;
 	}
 
-	.gridx3.test.animate-when-ypos-reached.animate{
-		
-			display: none;
-		
 
-		
+	.language-button-wrapper, .nav-flex-wrapper {
+		isolation: isolate;
+
+		&::before {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			top: 0;
+			bottom: 0;
+			left: 50%;
+			width: 100vw;
+			transform: translateX(-50%);
+			background-color: $color-main-background;
+		}
 	}
-
+	
 	.nav-flex-wrapper{
-		position: unset;
-		left: unset;
-		right: unset;
+		position: fixed;
+		left: 50%;
+		right: auto;
+		width: min(100vw, $maxWidth);
+		transform: translateX(-50%);
 		height: 8*$basicHeight;
+		top: 48px;
+		transition: top 0.5s ease-in-out;
 	}
 
 	.hamburger-wrapper{
@@ -298,11 +314,17 @@ nav{
 	}
 
 	.mobile-header-logo{
+    	position: fixed;
+    	top: -40px;
 		padding: 2*$basicHeight 2*$basicWidth;
+		height: 250px;
 	}
 
-	.gridx3.animate-when-ypos-reached.animate{
+	.nav-flex-wrapper.animate-when-ypos-reached.animate{
+		top: 0px;
+
 		.mobile-header-logo{
+			top: 0px;
 			height: 120px;
 		}	
 	}
@@ -312,13 +334,6 @@ nav{
 		position: unset;
 		width: unset;
 		padding-top: 2*$basicHeight;
-		// background-color: $color-nav-desktop-background;
-		// padding-bottom: $basicHeight;
-		// padding-top: 16px;
-		// position: fixed;
-		// top: 0;
-		// z-index: 5;
-		// width: unset;
 
 
 		ul.main-navi-desktop, ul.main-navi-desktop.js-hide {

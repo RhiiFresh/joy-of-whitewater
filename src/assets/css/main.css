@@ -404,8 +404,15 @@ table {
   flex-flow: row nowrap;
   justify-content: flex-end;
   column-gap: 8px;
-  padding: 12px 8px 0px 0px;
+  padding: 12px 8px 12px 0px;
   background-color: #ffffff;
+  z-index: 4;
+  position: fixed;
+  top: 0px;
+  left: 50%;
+  right: auto;
+  width: min(100vw, 1200px);
+  transform: translateX(-50%);
 }
 
 .nav-flex-wrapper {
@@ -418,20 +425,23 @@ table {
   height: 48px;
   background-color: #ffffff;
   top: 48px;
-  transition: top 1s ease-in-out;
+  transition: top 0.5s ease-in-out;
 }
 
 .mobile-header-logo {
+  position: fixed;
+  top: 25px;
   height: 150px;
-  transition: height 1s ease-in-out;
+  transition: height 0.5s ease-in-out, top 0.5s ease-in-out;
   padding: 8px 16px;
 }
 
-.gridx3.animate-when-ypos-reached.animate .nav-flex-wrapper {
+.nav-flex-wrapper.animate-when-ypos-reached.animate {
   top: 0px;
 }
-.gridx3.animate-when-ypos-reached.animate .mobile-header-logo {
+.nav-flex-wrapper.animate-when-ypos-reached.animate .mobile-header-logo {
   height: 90px;
+  top: 0px;
 }
 
 #hamburger {
@@ -460,7 +470,7 @@ table {
 nav {
   background-color: #ffffff;
   position: fixed;
-  top: 55px;
+  top: 93px;
   width: 100%;
   z-index: 5;
 }
@@ -541,6 +551,10 @@ nav ul.main-navi-desktop.js-hide {
   display: none;
 }
 
+.nav-flex-wrapper.animate-when-ypos-reached.animate nav {
+  top: 48px;
+}
+
 /* ************************************************************* */
 /* *********** ab hier für mobile quer ******************* */
 @media screen and (min-width: 600px) {
@@ -595,30 +609,47 @@ nav ul.main-navi-desktop div.main-navi-desktop-submenu__kurse a.submenu-row2-col
 /* *************************************************** */
 /* *********** ab hier für desktop ******************* */
 @media screen and (min-width: 992px) {
-  .nav-wrapper {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-  }
   .language-button-wrapper {
-    padding: 20px 8px 20px 0px;
+    padding: 8px 8px 16px 0px;
   }
-  .gridx3.test.animate-when-ypos-reached.animate {
-    display: none;
+  .language-button-wrapper, .nav-flex-wrapper {
+    isolation: isolate;
+  }
+  .language-button-wrapper::before, .nav-flex-wrapper::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background-color: #ffffff;
   }
   .nav-flex-wrapper {
-    position: unset;
-    left: unset;
-    right: unset;
+    position: fixed;
+    left: 50%;
+    right: auto;
+    width: min(100vw, 1200px);
+    transform: translateX(-50%);
     height: 64px;
+    top: 48px;
+    transition: top 0.5s ease-in-out;
   }
   .hamburger-wrapper {
     display: none;
   }
   .mobile-header-logo {
+    position: fixed;
+    top: -40px;
     padding: 16px 16px;
+    height: 250px;
   }
-  .gridx3.animate-when-ypos-reached.animate .mobile-header-logo {
+  .nav-flex-wrapper.animate-when-ypos-reached.animate {
+    top: 0px;
+  }
+  .nav-flex-wrapper.animate-when-ypos-reached.animate .mobile-header-logo {
+    top: 0px;
     height: 120px;
   }
   nav {
@@ -3328,25 +3359,33 @@ h4.course-list-detail__title::after {
 .info-nav-parent {
   position: fixed;
   z-index: 4;
+  top: 0;
+  left: 50%;
+  width: min(100vw, 1200px);
+  height: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .info-nav {
-  position: absolute;
-  top: -15px;
-  left: 250px;
   width: 3.5em;
   height: 3.5em;
   transition: all 1s ease;
+  position: absolute;
+  top: 75px;
+  right: 5rem;
+  left: auto;
+  pointer-events: auto;
 }
 
 .info-nav.animate-when-ypos-reached.animate {
-  top: -80px;
+  top: 25px;
 }
 
 .info-nav.opened-nav.animate-when-ypos-reached.animate,
 .info-nav.opened-nav.animate-when-ypos-reached {
-  top: 80px;
-  left: 158px;
+  top: 200px;
+  right: 11rem;
   transition: all 1s ease;
 }
 
@@ -3565,17 +3604,16 @@ h4.course-list-detail__title::after {
 /* *********** ab hier für mobile quer ******************* */
 @media screen and (min-width: 400px) {
   .info-nav {
-    top: -15px;
-    left: 320px;
+    right: 5rem;
     transition: all 1s ease;
   }
   .info-nav.animate-when-ypos-reached.animate {
-    top: -90px;
+    top: 25px;
   }
   .info-nav.opened-nav.animate-when-ypos-reached.animate,
 .info-nav.opened-nav.animate-when-ypos-reached {
-    top: 100px;
-    left: 180px;
+    top: 200px;
+    right: 12rem;
     transition: all 1s ease;
   }
 }
@@ -3583,17 +3621,15 @@ h4.course-list-detail__title::after {
 /* *********** ab hier für tablet ******************* 688px */
 @media screen and (min-width: 688px) {
   .info-nav {
-    top: -15px;
-    left: 570px;
-    transition: all 1s ease;
+    right: 5rem;
   }
   .info-nav.animate-when-ypos-reached.animate {
-    top: -90px;
+    top: 25px;
   }
   .info-nav.opened-nav.animate-when-ypos-reached.animate,
 .info-nav.opened-nav.animate-when-ypos-reached {
-    top: 100px;
-    left: 450px;
+    top: 190px;
+    right: 15rem;
     transition: all 1s ease;
   }
 }
@@ -3601,17 +3637,15 @@ h4.course-list-detail__title::after {
 /* *********** ab hier für mobile quer ******************* */
 @media screen and (min-width: 850px) {
   .info-nav {
-    top: -15px;
-    left: 750px;
-    transition: all 1s ease;
+    right: 5rem;
   }
   .info-nav.animate-when-ypos-reached.animate {
-    top: -90px;
+    top: 25px;
   }
   .info-nav.opened-nav.animate-when-ypos-reached.animate,
 .info-nav.opened-nav.animate-when-ypos-reached {
-    top: 100px;
-    left: 450px;
+    top: 190px;
+    right: 16rem;
     transition: all 1s ease;
   }
 }
@@ -3619,26 +3653,36 @@ h4.course-list-detail__title::after {
 /* *********** ab hier für desktop ******************* */
 @media screen and (min-width: 992px) {
   .info-nav-parent {
-    position: relative;
-    z-index: 1;
+    position: fixed;
+    z-index: 3;
+    top: 0;
+    left: 50%;
+    width: min(100vw, 1200px);
+    height: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
   }
   .info-nav {
-    top: 35px;
-    left: 750px;
+    position: absolute;
+    top: 150px;
+    right: 5rem;
+    left: auto;
     width: 4.5em;
     height: 4.5em;
+    pointer-events: auto;
   }
   .info-nav.opened-nav {
     top: 180px;
     left: 180px;
   }
   .info-nav.animate-when-ypos-reached.animate {
-    top: 20px;
+    top: 80px;
   }
   .info-nav.opened-nav.animate-when-ypos-reached.animate,
 .info-nav.opened-nav.animate-when-ypos-reached {
-    top: 200px;
-    left: 550px;
+    top: 300px;
+    left: auto;
+    right: 14rem;
     transition: all 1s ease;
   }
   .info-nav .info-nav-button {
@@ -5103,12 +5147,16 @@ body {
 body .wrapper {
   max-width: 1200px;
   width: 100%;
-  margin: 0 auto;
+  margin: 128px auto 0 auto;
   background-color: #ffffff;
+}
+body header ~ .wrapper {
+  margin: 0 auto;
 }
 
 header {
   position: relative;
+  margin-top: 100px;
 }
 header .mobile-header-logo {
   left: 4%;
@@ -5179,7 +5227,7 @@ main .text-container, main .text-container__home {
 @media screen and (min-width: 992px) {
   header {
     position: relative;
-    margin-top: 0px;
+    margin-top: 128px;
     margin-bottom: 40px;
   }
   header .mobile-header-logo {
@@ -5210,12 +5258,14 @@ main .text-container, main .text-container__home {
     padding: 15px 0px 0px 0px;
     background: inherit;
     background-attachment: fixed;
-    z-index: 4;
+    z-index: 3;
     text-align: center;
+  }
+  header .images-carousel .containerForTitle.animate-when-ypos-reached.animate {
+    display: none;
   }
   header .images-carousel .containerForTitle span.siteTitle {
     position: relative;
-    z-index: 5;
     width: 100%;
     font-family: "Gloria Hallelujah", "Arial", "sans-serif";
     font-size: 3rem;

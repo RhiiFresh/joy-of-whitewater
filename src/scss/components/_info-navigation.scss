@@ -2,26 +2,34 @@
 .info-nav-parent{
   position: fixed;
   z-index: 4;
+  top: 0;
+  left: 50%;
+  width: min(100vw, $maxWidth);
+  height: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 
 .info-nav{
-  position: absolute;
-  top: -15px;
-  left: 250px;
   width: 3.5em;
   height: 3.5em;
   transition: all 1s ease;
+  position: absolute;
+  top: 75px;
+  right: 5rem;
+  left: auto;
+  pointer-events: auto;
 }
 
 .info-nav.animate-when-ypos-reached.animate{
-  top: -80px; 
+  top: 25px; 
 }
 
 .info-nav.opened-nav.animate-when-ypos-reached.animate,
 .info-nav.opened-nav.animate-when-ypos-reached{
-  top: 80px;
-  left: 158px;
+  top: 200px;
+  right: 11rem;
   transition: all 1s ease;
 }
 
@@ -243,19 +251,18 @@
 @media screen and (min-width: 400px) {    // wenn Bildschirm grösser als 600px dann...
 
   .info-nav{
-      top: -15px;
-      left: 320px;
-      transition: all 1s ease;
+    right: 5rem; 
+    transition: all 1s ease;
   }
 
   .info-nav.animate-when-ypos-reached.animate{
-    top: -90px; 
+    top: 25px; 
   }
 
   .info-nav.opened-nav.animate-when-ypos-reached.animate,
   .info-nav.opened-nav.animate-when-ypos-reached{
-    top: 100px;
-    left: 180px;
+    top: 200px;
+    right: 12rem; 
     transition: all 1s ease;
   }
 
@@ -268,19 +275,17 @@
 /* *********** ab hier für tablet ******************* 688px */
 @media screen and (min-width: $breakpoint-medium) { 
   .info-nav{
-    top: -15px;
-    left: 570px;
-    transition: all 1s ease;
+     right: 5rem;
   }
 
   .info-nav.animate-when-ypos-reached.animate{
-    top: -90px; 
+    top: 25px; 
   }
 
   .info-nav.opened-nav.animate-when-ypos-reached.animate,
   .info-nav.opened-nav.animate-when-ypos-reached{
-    top: 100px;
-    left: 450px;
+    top: 190px;
+   right: 15rem;
     transition: all 1s ease;
   }
 
@@ -297,19 +302,17 @@
 @media screen and (min-width: 850px) {    // wenn Bildschirm grösser als 600px dann...
 
   .info-nav{
-      top: -15px;
-      left: 750px;
-      transition: all 1s ease;
+       right: 5rem;
   }
 
   .info-nav.animate-when-ypos-reached.animate{
-    top: -90px; 
+    top: 25px; 
   }
 
   .info-nav.opened-nav.animate-when-ypos-reached.animate,
   .info-nav.opened-nav.animate-when-ypos-reached{
-    top: 100px;
-    left: 450px;
+    top: 190px;
+    right: 16rem;
     transition: all 1s ease;
   }
 
@@ -321,33 +324,41 @@
 /* *************************************************** */
 /* *********** ab hier für desktop ******************* */
 @media screen and (min-width: $breakpoint-large) {
-  .info-nav-parent{
-    position: relative;
-    z-index: 1;
+   .info-nav-parent{
+      position: fixed;
+      z-index: 3;
+      top: 0;
+      left: 50%;
+      width: min(100vw, $maxWidth);
+      height: 0;
+      transform: translateX(-50%);
+      pointer-events: none;
   }
   
   .info-nav{
-    top: 35px; 
-    left: 750px;
-    //left: unset;
+    position: absolute;
+    top: 150px;
+    right: 5rem; // bei Bedarf unter „Joy of Whitewater“ feinjustieren
+    left: auto;
     width: 4.5em;
     height: 4.5em;
+    pointer-events: auto;
   }
   
   .info-nav.opened-nav{
     top: 180px;
     left: 180px;
-   // left: unset;
   }
 
   .info-nav.animate-when-ypos-reached.animate{
-    top: 20px; 
+    top: 80px; 
   }
 
   .info-nav.opened-nav.animate-when-ypos-reached.animate,
   .info-nav.opened-nav.animate-when-ypos-reached{
-    top: 200px;
-    left: 550px;
+    top: 300px;
+    left: auto;
+    right: 14rem;
     transition: all 1s ease;
   }
 
